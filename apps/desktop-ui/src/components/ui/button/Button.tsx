@@ -27,7 +27,7 @@ const variantClasses: Record<
   bg-blue-600
   text-white
 
-  hover:bg-blue-700
+  hover:bg-violet-700
 
   shadow-blue-200
 `,
@@ -35,10 +35,10 @@ const variantClasses: Record<
   secondary:
     `
     bg-gray-100
-    text-gray-800
+    text-slate-800
 
-    hover:bg-gray-200
-    shadow-gray-200
+    hover:bg-slate-100
+    shadow-slate-100
     `,
 
   danger:

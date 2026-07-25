@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
-/* Global styles */
+/* Global styles + design tokens */
+
+:root {
+  --surface-0: #f7f5f0; /* warm paper */
+  --surface-1: #f3f2ef;
+  --muted: #6b6b6b;
+  --text: #111827; /* slate-900 */
+  --primary: #b76b3b; /* warm amber/brown */
+  --primary-600: #b76b3b;
+  --primary-700: #985431;
+  --accent: #d9c9b0;
+  --glass: rgba(255,255,255,0.35);
+}
 
 html,
 body,
@@ -10,7 +22,9 @@ body,
 
 body {
   margin: 0;
-  background: #f5f6fa;
+  background: linear-gradient(180deg,var(--surface-0),var(--surface-1));
+  background-image: radial-gradient(circle at 10% 10%, rgba(0,0,0,0.015), transparent 10%), radial-gradient(circle at 90% 90%, rgba(0,0,0,0.01), transparent 8%), linear-gradient(180deg,var(--surface-0),var(--surface-1));
+  color: var(--text);
   font-family:
     Inter,
     system-ui,
@@ -18,6 +32,8 @@ body {
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
 }
 
 @keyframes threadMove {
