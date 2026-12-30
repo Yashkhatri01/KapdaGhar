@@ -181,9 +181,11 @@ npm start
 
 # 🎯 Motivation
 
-Many small garment shops still maintain sales and inventory manually or through outdated software.
+Since childhood, I have grown up watching my father run a readymade garments business. Over the years, I closely observed the real day-to-day workflows of a clothing shop — from managing sizes, colors, and seasonal stock to handling quick sales, customer exchanges, supplier returns, *udhari / bakaya* (credit accounts), daily cash tallies, and even keeping track of clothes taken from the shop for family use (*self consumption*).
 
-KapdaGhar was built to provide a clean, modern, and easy-to-use desktop-style management system that helps shop owners efficiently manage their daily business operations.
+Many small garment shops still manage all of this in paper registers or through clunky, outdated software that doesn't reflect how they actually work.
+
+**KapdaGhar** is my effort to bring everything I observed together into one clean, modern, and practical management system tailored for real garment shop owners.
 
 ---
 
