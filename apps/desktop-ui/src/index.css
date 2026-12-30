@@ -189,3 +189,62 @@ transform:translateY(0);
   }
 
 }
+
+/* Unified Modern Table System */
+@layer components {
+  .kg-table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)];
+  }
+
+  .kg-table {
+    @apply w-full border-collapse text-[15px] leading-relaxed text-slate-700;
+  }
+
+  .kg-table thead {
+    @apply border-b border-slate-200/80 bg-slate-50/90;
+  }
+
+  .kg-table thead th {
+    @apply whitespace-nowrap px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500;
+  }
+
+  .kg-table tbody tr {
+    @apply border-b border-slate-100 transition-colors duration-150 last:border-b-0 hover:bg-indigo-50/35;
+  }
+
+  .kg-table tbody td {
+    @apply px-5 py-4 align-middle;
+  }
+
+  .kg-table-compact thead th {
+    @apply px-4 py-3;
+  }
+
+  .kg-table-compact tbody td {
+    @apply px-4 py-3.5;
+  }
+
+  .kg-id-badge {
+    @apply inline-flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-[13px] font-semibold text-slate-700 ring-1 ring-inset ring-slate-200/80;
+  }
+
+  .kg-action-btn {
+    @apply inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[13px] font-semibold transition-all duration-150 active:scale-95;
+  }
+
+  .kg-action-view {
+    @apply border-indigo-200/80 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:border-indigo-300;
+  }
+
+  .kg-action-edit {
+    @apply border-emerald-200/80 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:border-emerald-300;
+  }
+
+  .kg-action-delete {
+    @apply border-rose-200/80 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-300;
+  }
+
+  .kg-action-pay {
+    @apply border-amber-200/80 bg-amber-50 text-amber-800 hover:bg-amber-100 hover:border-amber-300;
+  }
+}

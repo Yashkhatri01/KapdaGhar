@@ -10,7 +10,9 @@ async function createSale(req, res) {
       tax,
       grand_total,
       payment_method,
-      payment_status
+      payment_status,
+      paid_amount,
+      paid_method
     } = req.body;
     
 
@@ -33,7 +35,9 @@ async function createSale(req, res) {
       tax,
       grand_total,
       payment_method,
-      payment_status
+      payment_status,
+      paid_amount,
+      paid_method
     });
 
     res.status(201).json({
@@ -42,7 +46,7 @@ async function createSale(req, res) {
     });
 
   } catch (err) {
-    res.status(500).json({
+    res.status(err.statusCode || 500).json({
       success: false,
       error: err.message
     });
@@ -145,7 +149,7 @@ async function updateSale(req, res) {
 
   } catch (err) {
 
-    res.status(500).json({
+    res.status(err.statusCode || 500).json({
       success: false,
       error: err.message,
     });
@@ -168,7 +172,7 @@ async function deleteSale(req, res) {
 
   } catch (err) {
 
-    res.status(500).json({
+    res.status(err.statusCode || 500).json({
       success: false,
       error: err.message,
     });

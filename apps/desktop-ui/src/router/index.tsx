@@ -15,6 +15,9 @@ import SupplierReturnsPage from "../features/returns/pages/SupplierReturnsPage";
 import SupplierReturnsHistoryPage from "../features/returns/pages/SupplierReturnsHistoryPage";
 import CashbookPage from "../features/cashbook/pages/CashbookPage";
 import ReportsPage from "../features/reports/pages/ReportsPage";
+import SelfConsumptionPage from "../features/self-consumption/pages/SelfConsumptionPage";
+import SelfConsumptionHistoryPage from "../features/self-consumption/pages/SelfConsumptionHistoryPage";
+import CreditAccountsPage from "../features/credit-accounts/pages/CreditAccountsPage";
 
 const router = createBrowserRouter([
   {
@@ -87,6 +90,20 @@ const router = createBrowserRouter([
       {
         path: "returns/supplier/history",
         element: <SupplierReturnsHistoryPage />,
+      },
+      // SELF CONSUMPTION
+      {
+        path: "self-consumption",
+        element: <SelfConsumptionPage />,
+      },
+      {
+        path: "self-consumption/history",
+        element: <SelfConsumptionHistoryPage />,
+      },
+      // CREDIT ACCOUNTS (Udhari / Bakaya)
+      {
+        path: "credit-accounts",
+        element: <CreditAccountsPage />,
       },
       {
         path: "cashbook",

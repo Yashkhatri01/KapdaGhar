@@ -1,24 +1,18 @@
+import { AlertTriangle, Pencil, Trash2 } from "lucide-react";
 import type { Inventory } from "../types/inventory";
-import { AlertTriangle } from "lucide-react";
-
+import Currency from "../../../components/shared/currency/Currency";
 
 type Props = {
   items: Inventory[];
   loading: boolean;
-
   onEditStock: (item: Inventory) => void;
   onDelete?: (id: number) => void;
 };
 
-function InventoryTable({
-  items,
-  loading,
-  onEditStock,
-  onDelete,
-}: Props) {
+function InventoryTable({ items, loading, onEditStock, onDelete }: Props) {
   if (loading) {
     return (
-      <div className="p-6 text-sm text-gray-500">
+      <div className="kg-table-wrap p-10 text-center text-sm text-slate-500">
         Loading inventory...
       </div>
     );
@@ -26,203 +20,119 @@ function InventoryTable({
 
   if (!items.length) {
     return (
-      <div className="p-6 text-sm text-gray-400">
+      <div className="kg-table-wrap p-10 text-center text-sm text-slate-400">
         No inventory items found
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
-
-
-
-      <table className="w-full table-auto text-sm">
-
-        <thead className="bg-gray-50 text-gray-600">
-
+    <div className="kg-table-wrap">
+      <table className="kg-table">
+        <thead>
           <tr>
-
-            <th className="px-5 py-4 text-left font-semibold">
-              Item
-            </th>
-
-            <th className="px-5 py-4 text-left font-semibold">
-              Category
-            </th>
-
-            <th className="px-5 py-4 text-left font-semibold">
-              Brand
-            </th>
-
-            <th className="px-5 py-4 text-left font-semibold">
-              Stock
-            </th>
-
-            <th className="px-5 py-4 text-left font-semibold">
-              Purchase
-            </th>
-
-            <th className="px-5 py-4 text-left font-semibold">
-              Selling
-            </th>
-
-            <th className="px-5 py-4 text-left font-semibold">
-              Actions
-            </th>
-
+            <th>Item</th>
+            <th>Category</th>
+            <th>Brand</th>
+            <th className="!text-center">Stock</th>
+            <th className="!text-right">Purchase</th>
+            <th className="!text-right">Selling</th>
+            <th className="!text-center">Actions</th>
           </tr>
-
         </thead>
 
         <tbody>
-
           {items.map((item) => {
-
-            const lowStock =
-              item.stock <= (item.min_stock ?? 0);
+            const lowStock = item.stock <= (item.min_stock ?? 0);
+            const variantMeta = [item.size, item.color]
+              .filter(Boolean)
+              .join(" • ");
 
             return (
-
-              <tr
-                key={item.id}
-                className="
-                  border-t
-                  transition-all
-                  duration-200
-                  hover:bg-indigo-50/40
-                "
-              >
-
-                {/* ITEM */}
-
-                <td className="px-5 py-4">
-
+              <tr key={item.id}>
+                <td>
                   <div className="flex items-center gap-2">
-
                     {lowStock && (
-
                       <AlertTriangle
                         size={15}
-                        className="text-amber-500 shrink-0"
+                        className="shrink-0 text-amber-500"
                       />
-
                     )}
-
-                    <span className="font-medium text-gray-900">
-                      {item.item_name}
-                    </span>
-
+                    <div className="min-w-0">
+                      <div className="font-semibold text-slate-900">
+                        {item.item_name}
+                      </div>
+                      {variantMeta && (
+                        <div className="text-xs text-slate-400">
+                          {variantMeta}
+                        </div>
+                      )}
+                    </div>
                   </div>
-
                 </td>
 
-                {/* CATEGORY */}
-
-                <td className="px-5 py-4 text-gray-600">
-                  {item.category || "-"}
+                <td>
+                  {item.category ? (
+                    <span className="inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                      {item.category}
+                    </span>
+                  ) : (
+                    <span className="text-slate-300">—</span>
+                  )}
                 </td>
 
-                {/* BRAND */}
+                <td className="text-slate-600">{item.brand || "—"}</td>
 
-                <td className="px-5 py-4 text-gray-600">
-                  {item.brand || "-"}
-                </td>
-
-                {/* STOCK */}
-
-                <td className="px-5 py-4">
-
+                <td className="text-center">
                   <span
-                    className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
-                      lowStock
-                        ? "bg-red-100 text-red-700"
-                        : "bg-emerald-100 text-emerald-700"
+                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums ring-1 ring-inset ${
+                      item.stock === 0
+                        ? "bg-rose-50 text-rose-700 ring-rose-200/80"
+                        : lowStock
+                        ? "bg-amber-50 text-amber-700 ring-amber-200/80"
+                        : "bg-emerald-50 text-emerald-700 ring-emerald-200/80"
                     }`}
                   >
                     {item.stock}
                   </span>
-
                 </td>
 
-                {/* PURCHASE */}
-
-                <td className="px-5 py-4 font-medium text-gray-700">
-                  ₹{item.purchase_price}
+                <td className="text-right font-medium text-slate-600 tabular-nums">
+                  <Currency value={item.purchase_price} />
                 </td>
 
-                {/* SELLING */}
-
-                <td className="px-5 py-4 font-semibold text-gray-900">
-                  ₹{item.selling_price}
+                <td className="text-right font-semibold text-slate-900 tabular-nums">
+                  <Currency value={item.selling_price} />
                 </td>
 
-                {/* ACTIONS */}
+                <td>
+                  <div className="flex items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onEditStock(item)}
+                      className="kg-action-btn kg-action-view"
+                    >
+                      <Pencil size={13} />
+                      Edit
+                    </button>
 
-<td className="px-5 py-4">
-
-  <div className="flex items-center gap-2">
-
-    <button
-      onClick={() => onEditStock(item)}
-      className="
-        rounded-lg
-        border
-        border-blue-200
-        bg-blue-50
-        px-3
-        py-1.5
-        text-xs
-        font-medium
-        text-blue-700
-        transition-all
-        duration-200
-        hover:-translate-y-0.5
-        hover:bg-blue-100
-      "
-    >
-      Edit
-    </button>
-
-    {onDelete && (
-
-      <button
-        onClick={() => onDelete(item.id)}
-        className="
-          rounded-lg
-          border
-          border-red-200
-          bg-red-50
-          px-3
-          py-1.5
-          text-xs
-          font-medium
-          text-red-700
-          transition-all
-          duration-200
-          hover:-translate-y-0.5
-          hover:bg-red-100
-        "
-      >
-        Delete
-      </button>
-
-    )}
-
-  </div>
-
-</td>
-
+                    {onDelete && (
+                      <button
+                        type="button"
+                        onClick={() => onDelete(item.id)}
+                        className="kg-action-btn kg-action-delete"
+                      >
+                        <Trash2 size={13} />
+                        Delete
+                      </button>
+                    )}
+                  </div>
+                </td>
               </tr>
-
             );
-
           })}
-
         </tbody>
-
       </table>
-
     </div>
   );
 }

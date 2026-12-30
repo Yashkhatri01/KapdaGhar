@@ -21,6 +21,8 @@ import {
   Truck,
   Package,
   BarChart3,
+  Home,
+  HandCoins,
 } from "lucide-react";
 
 function DashboardPage() {
@@ -195,72 +197,34 @@ else if (hour >= 17) {
 
     dashboard?.recentSales.length ? (
 
-      <table className="w-full text-sm">
-
-        <thead>
-
-          <tr className="border-b text-gray-500">
-
-            <th className="text-left py-2">
-
-              Customer
-
-            </th>
-
-            <th className="text-center py-2">
-
-              Bill
-
-            </th>
-
-            <th className="text-right py-2">
-
-              Amount
-
-            </th>
-
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          {
-
-            dashboard.recentSales.map((sale) => (
-
-              <tr
-                key={sale.id}
-                className="border-b last:border-0"
-              >
-
-                <td className="py-3">
-
-                  {sale.customer_name || "Walk-in"}
-
+      <div className="overflow-x-auto rounded-xl border border-slate-100">
+        <table className="kg-table kg-table-compact">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th className="!text-center">Bill</th>
+              <th className="!text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dashboard.recentSales.map((sale) => (
+              <tr key={sale.id}>
+                <td className="font-medium text-slate-800">
+                  {sale.customer_name || (
+                    <span className="text-slate-400">Walk-in</span>
+                  )}
                 </td>
-
                 <td className="text-center">
-
-                  #{sale.id}
-
+                  <span className="kg-id-badge">#{sale.id}</span>
                 </td>
-
-                <td className="text-right font-semibold text-green-700">
-
-                  ₹{sale.grand_total}
-
+                <td className="text-right font-semibold text-emerald-700 tabular-nums">
+                  ₹{Number(sale.grand_total || 0).toLocaleString("en-IN")}
                 </td>
-
               </tr>
-
-            ))
-
-          }
-
-        </tbody>
-
-      </table>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
     ) : (
 
@@ -298,84 +262,34 @@ else if (hour >= 17) {
 
     dashboard?.lowStock.length ? (
 
-      <table className="w-full text-sm">
-
-        <thead>
-
-          <tr className="border-b text-gray-500">
-
-            <th className="text-left py-2">
-
-              Item
-
-            </th>
-
-            <th className="text-center py-2">
-
-              Brand
-
-            </th>
-
-            <th className="text-right py-2">
-
-              Stock
-
-            </th>
-
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          {
-
-            dashboard.lowStock.map((item) => (
-
-              <tr
-                key={item.id}
-                className="border-b last:border-0"
-              >
-
-                <td className="py-3">
-
+      <div className="overflow-x-auto rounded-xl border border-slate-100">
+        <table className="kg-table kg-table-compact">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th className="!text-center">Brand</th>
+              <th className="!text-right">Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dashboard.lowStock.map((item) => (
+              <tr key={item.id}>
+                <td className="font-medium text-slate-800">
                   {item.item_name}
-
                 </td>
-
-                <td className="text-center text-gray-500">
-
-                  {item.brand || "-"}
-
+                <td className="text-center text-slate-500">
+                  {item.brand || "—"}
                 </td>
-
-                <td className="text-right">
-
-                  <span className="font-semibold text-red-600">
-
-                    {item.stock}
-
+                <td className="text-right tabular-nums">
+                  <span className="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 ring-1 ring-inset ring-rose-200/80">
+                    {item.stock} / {item.min_stock}
                   </span>
-
-                  <span className="text-gray-400">
-
-                    {" / "}
-
-                    {item.min_stock}
-
-                  </span>
-
                 </td>
-
               </tr>
-
-            ))
-
-          }
-
-        </tbody>
-
-      </table>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
     ) : (
 
@@ -401,7 +315,7 @@ else if (hour >= 17) {
           Quick Actions
         </h2>
 
-        <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
+        <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-4">
 
           <QuickActionCard
             title="New Sale"
@@ -436,6 +350,20 @@ else if (hour >= 17) {
             subtitle="Supplier"
             icon={Truck}
             onClick={() => navigate("/suppliers")}
+          />
+
+          <QuickActionCard
+            title="Self Consumption"
+            subtitle="Ghar ka Use"
+            icon={Home}
+            onClick={() => navigate("/self-consumption")}
+          />
+
+          <QuickActionCard
+            title="Udhari / Bakaya"
+            subtitle="Udhar Khata"
+            icon={HandCoins}
+            onClick={() => navigate("/credit-accounts")}
           />
             
           <QuickActionCard

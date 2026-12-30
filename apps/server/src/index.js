@@ -88,3 +88,7 @@ app.use("/reports", reportRoutes);
 const selfConsumptionRoutes = require("./routes/selfConsumptionRoutes");
 
 app.use("/self-consumptions", selfConsumptionRoutes);
+
+const creditAccountRoutes = require("./routes/creditAccountRoutes");
+
+app.use("/credit-accounts", creditAccountRoutes);

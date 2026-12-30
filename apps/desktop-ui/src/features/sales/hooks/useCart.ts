@@ -20,10 +20,12 @@ export type CartItem = {
   quantity: number;
 };
 
+export type PaymentMethod = "CASH" | "UPI" | "CREDIT";
+
 export function useCart() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [paymentMethod, setPaymentMethod] =
-  useState<"CASH" | "UPI">("CASH");
+  useState<PaymentMethod>("CASH");
   const [loading, setLoading] = useState(false);
 
   function addItem(item: any) {
@@ -126,7 +128,7 @@ function updateSellingPrice(id: number, price: number) {
   );
 }
 
-  function loadCart(items: any[], payment: "CASH" | "UPI") {
+  function loadCart(items: any[], payment: PaymentMethod) {
   setCart(
     
   items.map((i) => ({
@@ -181,7 +183,9 @@ function updateSellingPrice(id: number, price: number) {
     customer_id?: number | null;
     discount?: number;
     tax?: number;
-    payment_method?: string;
+    payment_method?: PaymentMethod;
+    paid_amount?: number;
+    paid_method?: "CASH" | "UPI";
   },
   saleId?: number
 ) {
@@ -206,14 +210,31 @@ function updateSellingPrice(id: number, price: number) {
       (payload?.discount || 0) +
       (payload?.tax || 0);
 
+    const effectiveMethod = payload?.payment_method || paymentMethod;
+    const isCredit = effectiveMethod === "CREDIT";
+    const paidAmount = isCredit
+      ? Number(payload?.paid_amount ?? 0)
+      : grand_total;
+    const paymentStatus = isCredit
+      ? paidAmount > 0
+        ? "PARTIAL"
+        : "UNPAID"
+      : "PAID";
+
     const salePayload = {
   customer_id: payload?.customer_id || null,
   subtotal,
   discount: payload?.discount || 0,
   tax: payload?.tax || 0,
   grand_total,
-  payment_method: payload?.payment_method || paymentMethod,
-  payment_status: "PAID",
+  payment_method: effectiveMethod,
+  payment_status: paymentStatus,
+  ...(isCredit
+    ? {
+        paid_amount: paidAmount,
+        paid_method: payload?.paid_method || "CASH",
+      }
+    : {}),
 
   items: cart.map((i) => {
   const sellingPrice =

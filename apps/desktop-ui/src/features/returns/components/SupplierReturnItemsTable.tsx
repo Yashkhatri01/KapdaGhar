@@ -71,34 +71,18 @@ function SupplierReturnItemsTable({
   }
 
   return (
-    <div className="bg-white border rounded-lg overflow-hidden">
+    <div className="kg-table-wrap">
 
-      <table className="w-full">
+      <table className="kg-table kg-table-compact">
 
-        <thead className="bg-gray-50">
+        <thead>
 
           <tr>
-
-            <th className="px-4 py-3 text-left">
-              Item
-            </th>
-
-            <th className="px-4 py-3 text-right">
-              Purchased
-            </th>
-
-            <th className="px-4 py-3 text-right">
-              Remaining
-            </th>
-
-            <th className="px-4 py-3 text-right">
-              Unit Cost
-            </th>
-
-            <th className="px-4 py-3 text-center">
-              Return Qty
-            </th>
-
+            <th>Item</th>
+            <th className="!text-right">Purchased</th>
+            <th className="!text-right">Remaining</th>
+            <th className="!text-right">Unit Cost</th>
+            <th className="!text-center">Return Qty</th>
           </tr>
 
         </thead>
@@ -107,73 +91,48 @@ function SupplierReturnItemsTable({
 
           {items.map((item) => (
 
-            <tr
-              key={item.purchase_item_id}
-              className="border-t"
-            >
+            <tr key={item.purchase_item_id}>
 
-              <td className="px-4 py-3">
+              <td>
 
-                <div className="font-medium">
+                <div className="font-semibold text-slate-900">
                   {item.item_name}
                 </div>
 
-                <div className="text-xs text-gray-500">
-
-                  {item.brand || "-"}
-
-                  {" | "}
-
-                  {item.size || "-"}
-
-                  {" | "}
-
-                  {item.color || "-"}
-
+                <div className="text-xs text-slate-400">
+                  {[item.brand, item.size, item.color]
+                    .filter(Boolean)
+                    .join(" • ") || "—"}
                 </div>
 
               </td>
 
-              <td className="px-4 py-3 text-right">
-
+              <td className="text-right tabular-nums text-slate-700">
                 {item.quantity}
-
               </td>
 
-              <td className="px-4 py-3 text-right">
-
+              <td className="text-right tabular-nums font-semibold text-emerald-600">
                 {item.remaining_quantity}
-
               </td>
 
-              <td className="px-4 py-3 text-right">
-
-                ₹{item.unit_cost}
-
+              <td className="text-right tabular-nums text-slate-700">
+                ₹{Number(item.unit_cost || 0).toLocaleString("en-IN")}
               </td>
 
-              <td className="px-4 py-3 text-center">
+              <td className="text-center">
 
                 <input
                   type="number"
                   min={0}
-                  max={
-                    item.remaining_quantity
-                  }
-                  value={
-                    selected[
-                      item.purchase_item_id
-                    ] || ""
-                  }
+                  max={item.remaining_quantity}
+                  value={selected[item.purchase_item_id] || ""}
                   onChange={(e) =>
                     updateQty(
                       item.purchase_item_id,
-                      Number(
-                        e.target.value
-                      )
+                      Number(e.target.value)
                     )
                   }
-                  className="w-20 border rounded p-1 text-center"
+                  className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-center text-sm font-medium tabular-nums outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
                 />
 
               </td>

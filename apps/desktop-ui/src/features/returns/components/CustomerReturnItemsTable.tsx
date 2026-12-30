@@ -100,41 +100,27 @@ function CustomerReturnItemsTable({
 
   return (
 
-    <div className="bg-white border rounded-lg overflow-hidden">
+    <div className="kg-table-wrap">
 
-      <div className="px-5 py-4 border-b">
+      <div className="border-b border-slate-100 px-5 py-3.5">
 
-        <h2 className="font-semibold">
+        <h2 className="text-sm font-semibold text-slate-900">
           Return Items
         </h2>
 
       </div>
 
-      <table className="w-full text-sm">
+      <table className="kg-table kg-table-compact">
 
-        <thead className="bg-gray-50">
+        <thead>
 
           <tr>
 
-            <th className="text-left px-4 py-3">
-              Item
-            </th>
-
-            <th className="text-center">
-              Sold
-            </th>
-
-            <th className="text-center">
-              Returned
-            </th>
-
-            <th className="text-center">
-              Remaining
-            </th>
-
-            <th className="text-center">
-              Return Qty
-            </th>
+            <th>Item</th>
+            <th className="!text-center">Sold</th>
+            <th className="!text-center">Returned</th>
+            <th className="!text-center">Remaining</th>
+            <th className="!text-center">Return Qty</th>
 
           </tr>
 
@@ -155,36 +141,33 @@ function CustomerReturnItemsTable({
 
   return (
 
-    <tr
-              key={item.sale_item_id}
-              className="border-t"
-            >
+    <tr key={item.sale_item_id}>
 
-              <td className="px-4 py-3">
+              <td>
 
-                <div className="font-medium">
+                <div className="font-semibold text-slate-900">
                   {item.item_name}
                 </div>
 
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-slate-400">
 
                   {[item.brand, item.size, item.color]
                     .filter(Boolean)
-                    .join(" • ")}
+                    .join(" • ") || "—"}
 
                 </div>
 
               </td>
 
-              <td className="text-center">
+              <td className="text-center tabular-nums text-slate-700">
                 {item.quantity}
               </td>
 
-              <td className="text-center text-orange-600">
+              <td className="text-center tabular-nums font-medium text-amber-600">
                 {displayedReturned}
               </td>
 
-              <td className="text-center text-green-600 font-medium">
+              <td className="text-center tabular-nums font-semibold text-emerald-600">
                 {displayedRemaining}
               </td>
 
@@ -204,9 +187,8 @@ function CustomerReturnItemsTable({
                       item.quantity - item.already_returned
                     )
                   }
-                  className="w-20 border rounded px-2 py-1 text-center"
+                  className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-center text-sm font-medium tabular-nums outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
                 />
-                
 
               </td>
 

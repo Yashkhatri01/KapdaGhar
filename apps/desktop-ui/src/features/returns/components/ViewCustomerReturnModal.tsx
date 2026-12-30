@@ -112,82 +112,47 @@ function ViewCustomerReturnModal({
             Returned Items
           </h3>
 
-          <table className="w-full border">
-
-            <thead className="bg-gray-50">
-
-              <tr>
-
-                <th className="text-left px-3 py-2">
-                  Item
-                </th>
-
-                <th className="text-right px-3 py-2">
-                  Qty
-                </th>
-
-                <th className="text-right px-3 py-2">
-                  Price
-                </th>
-
-                <th className="text-right px-3 py-2">
-                  Total
-                </th>
-
-              </tr>
-
-            </thead>
-
-            <tbody>
-
-              {items.map((item: any) => (
-
-                <tr
-                  key={item.id}
-                  className="border-t"
-                >
-
-                  <td className="px-3 py-2">
-
-                  <div className="font-medium">
-                    {item.item_name}
-                  </div>
-
-                  <div className="text-xs text-gray-500">
-
-                    {[item.brand, item.size, item.color]
-                      .filter(Boolean)
-                      .join(" • ")}
-
-                  </div>
-                    
-                </td>
-
-                  <td className="text-right px-3 py-2">
-
-                    {item.quantity}
-
-                  </td>
-
-                  <td className="text-right px-3 py-2">
-
-                    ₹{item.unit_price}
-
-                  </td>
-
-                  <td className="text-right px-3 py-2">
-
-                    ₹{item.total}
-
-                  </td>
-
+          <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+            <table className="kg-table kg-table-compact">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th className="!text-right">Qty</th>
+                  <th className="!text-right">Price</th>
+                  <th className="!text-right">Total</th>
                 </tr>
+              </thead>
 
-              ))}
+              <tbody>
+                {items.map((item: any, idx: number) => (
+                  <tr key={item.id ?? idx}>
+                    <td>
+                      <div className="font-semibold text-slate-900">
+                        {item.item_name}
+                      </div>
+                      <div className="text-xs text-slate-400">
+                        {[item.brand, item.size, item.color]
+                          .filter(Boolean)
+                          .join(" • ") || "—"}
+                      </div>
+                    </td>
 
-            </tbody>
+                    <td className="text-right tabular-nums text-slate-700">
+                      {item.quantity}
+                    </td>
 
-          </table>
+                    <td className="text-right tabular-nums text-slate-700">
+                      ₹{Number(item.unit_price || 0).toLocaleString("en-IN")}
+                    </td>
+
+                    <td className="text-right tabular-nums font-semibold text-slate-900">
+                      ₹{Number(item.total || 0).toLocaleString("en-IN")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
         </div>
 
@@ -202,66 +167,37 @@ function ViewCustomerReturnModal({
               Exchange Items
             </h3>
 
-            <table className="w-full border">
+            <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+              <table className="kg-table kg-table-compact">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th className="!text-right">Qty</th>
+                    <th className="!text-right">Price</th>
+                    <th className="!text-right">Total</th>
+                  </tr>
+                </thead>
 
-              <thead className="bg-gray-50">
-
-                <tr>
-
-                  <th className="text-left px-3 py-2">
-                    Item
-                  </th>
-
-                  <th className="text-right px-3 py-2">
-                    Qty
-                  </th>
-
-                  <th className="text-right px-3 py-2">
-                    Price
-                  </th>
-
-                  <th className="text-right px-3 py-2">
-                    Total
-                  </th>
-
-                </tr>
-
-              </thead>
-
-              <tbody>
-
-                {exchangeItems.map(
-                  (item: any) => (
-
-                    <tr
-                      key={item.id}
-                      className="border-t"
-                    >
-
-                      <td className="px-3 py-2">
+                <tbody>
+                  {exchangeItems.map((item: any, idx: number) => (
+                    <tr key={item.id ?? idx}>
+                      <td className="font-semibold text-slate-900">
                         {item.item_name}
                       </td>
-
-                      <td className="text-right px-3 py-2">
+                      <td className="text-right tabular-nums text-slate-700">
                         {item.quantity}
                       </td>
-
-                      <td className="text-right px-3 py-2">
-                        ₹{item.selling_price}
+                      <td className="text-right tabular-nums text-slate-700">
+                        ₹{Number(item.selling_price || 0).toLocaleString("en-IN")}
                       </td>
-
-                      <td className="text-right px-3 py-2">
-                        ₹{item.total}
+                      <td className="text-right tabular-nums font-semibold text-slate-900">
+                        ₹{Number(item.total || 0).toLocaleString("en-IN")}
                       </td>
-
                     </tr>
-
-                  )
-                )}
-
-              </tbody>
-
-            </table>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
           </div>
 

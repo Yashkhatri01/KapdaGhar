@@ -8,6 +8,8 @@ import {
   BookOpen,
   BarChart3,
   Handshake,
+  Home,
+  HandCoins,
 } from "lucide-react";
 
 export const navigation = [
@@ -51,6 +53,18 @@ export const navigation = [
     subtitle: "Wapsi",
     path: "/returns",
     icon: RotateCcw,
+  },
+  {
+    title: "Self Consumption",
+    subtitle: "Ghar ka Use",
+    path: "/self-consumption",
+    icon: Home,
+  },
+  {
+    title: "Udhari / Bakaya",
+    subtitle: "Udhar Khata",
+    path: "/credit-accounts",
+    icon: HandCoins,
   },
   {
     title: "Cash Book",

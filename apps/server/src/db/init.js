@@ -309,6 +309,38 @@ db.run(`
     );
   `);
 
+  // Credit Accounts (Customer Credit / Udhari Summary)
+  db.run(`
+    CREATE TABLE IF NOT EXISTS credit_accounts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      customer_id INTEGER NOT NULL UNIQUE,
+      total_borrowed REAL NOT NULL DEFAULT 0 CHECK (total_borrowed >= 0),
+      total_paid REAL NOT NULL DEFAULT 0 CHECK (total_paid >= 0),
+      balance REAL NOT NULL DEFAULT 0 CHECK (balance >= 0),
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (customer_id) REFERENCES customers(id)
+    )
+  `);
+
+  // Credit Transactions (Borrowed & Repayment Ledger)
+  db.run(`
+    CREATE TABLE IF NOT EXISTS credit_transactions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      account_id INTEGER NOT NULL,
+      customer_id INTEGER NOT NULL,
+      sale_id INTEGER,
+      type TEXT NOT NULL CHECK (type IN ('BORROWED', 'PAYMENT')),
+      amount REAL NOT NULL CHECK (amount > 0),
+      payment_method TEXT,
+      remarks TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (account_id) REFERENCES credit_accounts(id),
+      FOREIGN KEY (customer_id) REFERENCES customers(id),
+      FOREIGN KEY (sale_id) REFERENCES sales(id)
+    )
+  `);
+
 
   console.log("Database initialized");
 }

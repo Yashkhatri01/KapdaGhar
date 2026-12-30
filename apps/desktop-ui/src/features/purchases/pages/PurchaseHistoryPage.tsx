@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import PageHeader from "../../../components/shared/pageheader/PageHeader";
+import SearchBar from "../../../components/ui/searchbar/SearchBar";
 import {
   getPurchases,
   getPurchaseItems,
@@ -9,7 +10,7 @@ import {
 import ConfirmDialog from "../../../components/ui/confirmdialog/ConfirmDialog";
 import PurchaseItemsModal from "../components/PurchaseItemsModal";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Eye, Pencil, Trash2 } from "lucide-react";
 import { useToast } from "../../../contexts/ToastContext";
 import Button from "../../../components/ui/button/Button";
 
@@ -42,11 +43,15 @@ type PurchaseItem = {
 
 function PurchaseHistoryPage() {
   const [purchases, setPurchases] = useState<Purchase[]>([]);
+  const [search, setSearch] = useState("");
   const [selectedPurchaseItems, setSelectedPurchaseItems] = useState<PurchaseItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPurchase, setSelectedPurchase] =
     useState<Purchase | null>(null);
+  const [selectedPurchaseNumber, setSelectedPurchaseNumber] = useState<
+    number | undefined
+  >(undefined);
   const toast = useToast();
   const navigate = useNavigate();
   const [deleteId, setDeleteId] = useState<number | null>(null);
@@ -71,16 +76,54 @@ function PurchaseHistoryPage() {
   }, []);
 
   async function openPurchaseDetails(
-    purchase: Purchase
+    purchase: Purchase,
+    displayNumber: number
   ) {
     const items = await getPurchaseItems(
       purchase.id
     );
 
     setSelectedPurchase(purchase);
+    setSelectedPurchaseNumber(displayNumber);
     setSelectedPurchaseItems(items || []);
     setModalOpen(true);
   }
+
+  const numberedPurchases = useMemo(
+    () =>
+      purchases.map((p, index) => ({
+        ...p,
+        displayNo: purchases.length - index,
+      })),
+    [purchases]
+  );
+
+  const filteredPurchases = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return numberedPurchases;
+
+    return numberedPurchases.filter((p) => {
+      const supplier = (p.supplier_name || "unknown supplier").toLowerCase();
+      const dateStr = new Date(p.created_at)
+        .toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        })
+        .toLowerCase();
+      const rawDate = new Date(p.created_at).toLocaleString().toLowerCase();
+      const purchaseNum = String(p.displayNo);
+
+      return (
+        purchaseNum.includes(q.replace(/^#/, "")) ||
+        `#${purchaseNum}`.includes(q) ||
+        supplier.includes(q) ||
+        String(p.total).includes(q) ||
+        dateStr.includes(q) ||
+        rawDate.includes(q)
+      );
+    });
+  }, [numberedPurchases, search]);
 
   return (
     <div className="space-y-6">
@@ -90,218 +133,139 @@ function PurchaseHistoryPage() {
         subtitle="Pichli saari Purchases ka record"
       />
 
-      <div className="flex justify-end">
-        <Button
-  onClick={() => navigate("/purchases")}
-  className="flex items-center gap-2"
->
-  <ArrowLeft size={18} />
-  Back to Purchases
-</Button>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <SearchBar
+          value={search}
+          onChange={setSearch}
+          placeholder="Search purchase #, supplier, amount, date..."
+        />
+        <div className="flex items-center gap-3">
+          {!loading && purchases.length > 0 && (
+            <span className="text-xs font-medium text-slate-500">
+              {search.trim()
+                ? `${filteredPurchases.length} of ${purchases.length} purchases`
+                : `${purchases.length} purchases`}
+            </span>
+          )}
+          <Button
+            onClick={() => navigate("/purchases")}
+            className="flex items-center gap-2"
+          >
+            <ArrowLeft size={18} />
+            Back to Purchases
+          </Button>
+        </div>
       </div>
 
-      <div className="bg-white border rounded p-4">
+      <div className="kg-table-wrap">
 
         {loading ? (
-          <p className="text-sm text-gray-500">
-            Loading...
+          <p className="p-10 text-center text-sm text-slate-500">
+            Loading purchases...
           </p>
-        ) : purchases.length === 0 ? (
-          <p className="text-sm text-gray-400">
-            No purchases found
+        ) : filteredPurchases.length === 0 ? (
+          <p className="p-10 text-center text-sm text-slate-400">
+            {search.trim()
+              ? `No purchases matching "${search.trim()}"`
+              : "No purchases found"}
           </p>
         ) : (
 
-          <div className="overflow-x-auto">
+          <table className="kg-table">
 
-  <table className="w-full table-auto text-sm">
+            <thead>
 
-    <thead className="bg-gray-50 border-b">
+              <tr>
+                <th>Purchase #</th>
+                <th className="!text-right">Amount</th>
+                <th>Supplier</th>
+                <th>Date & Time</th>
+                <th className="!text-center">Action</th>
+              </tr>
 
-      <tr>
+            </thead>
 
-        <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-          ID
-        </th>
+            <tbody>
 
-        <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-          Amount
-        </th>
+              {filteredPurchases.map((p) => {
+                const displayNo = p.displayNo;
+                return (
+                <tr key={p.id}>
 
-        <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-          Supplier
-        </th>
+                  <td>
+                    <span className="kg-id-badge">#{displayNo}</span>
+                  </td>
 
-        <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-          Date
-        </th>
+                  <td className="text-right font-semibold text-slate-900 tabular-nums">
+                    ₹{Number(p.total || 0).toLocaleString("en-IN")}
+                  </td>
 
-        <th className="px-5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">
-          Action
-        </th>
+                  <td>
+                    {p.supplier_name ? (
+                      <span className="font-medium text-slate-800">
+                        {p.supplier_name}
+                      </span>
+                    ) : (
+                      <span className="text-slate-400">
+                        Unknown Supplier
+                      </span>
+                    )}
+                  </td>
 
-      </tr>
+                  <td className="whitespace-nowrap">
+                    <div className="font-medium text-slate-700">
+                      {new Date(p.created_at).toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </div>
+                    <div className="text-xs text-slate-400">
+                      {new Date(p.created_at).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </div>
+                  </td>
 
-    </thead>
+                  <td>
+                    <div className="flex justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openPurchaseDetails(p, displayNo)}
+                        className="kg-action-btn kg-action-view"
+                      >
+                        <Eye size={13} />
+                        View
+                      </button>
 
-    <tbody>
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/purchases/edit/${p.id}`)}
+                        className="kg-action-btn kg-action-edit"
+                      >
+                        <Pencil size={13} />
+                        Edit
+                      </button>
 
-      {purchases.map((p, index) => (
+                      <button
+                        type="button"
+                        onClick={() => setDeleteId(p.id)}
+                        className="kg-action-btn kg-action-delete"
+                      >
+                        <Trash2 size={13} />
+                        Delete
+                      </button>
+                    </div>
+                  </td>
 
-        <tr
-          key={p.id}
-          className="
-            border-b
-            last:border-none
-            hover:bg-indigo-50/40
-            transition-all
-            duration-200
-          "
-        >
+                </tr>
+                );
+              })}
 
-          <td className="px-5 py-4">
+            </tbody>
 
-            <span
-              className="
-                inline-flex
-                rounded-full
-                bg-indigo-100
-                px-3
-                py-1
-                text-xs
-                font-semibold
-                text-indigo-700
-              "
-            >
-              #{index + 1}
-            </span>
-
-          </td>
-
-          <td className="px-5 py-4">
-
-            <span className="font-semibold text-gray-900">
-              ₹{p.total}
-            </span>
-
-          </td>
-
-          <td className="px-5 py-4">
-
-            {p.supplier_name ? (
-
-              <span className="inline-flex items-center gap-2 font-medium text-gray-800">
-
-                🏭 {p.supplier_name}
-
-              </span>
-
-            ) : (
-
-              <span className="inline-flex items-center gap-2 text-gray-500">
-
-                Unknown Supplier
-
-              </span>
-
-            )}
-
-          </td>
-
-          <td className="px-5 py-4 text-gray-500 whitespace-nowrap">
-
-            {new Date(
-              p.created_at
-            ).toLocaleString()}
-
-          </td>
-
-          <td className="px-5 py-4">
-
-            <div className="flex justify-center gap-2">
-
-              <button
-                onClick={() =>
-                  openPurchaseDetails(p)
-                }
-                className="
-                  rounded-lg
-                  border
-                  border-blue-200
-                  bg-blue-50
-                  px-3
-                  py-1.5
-                  text-xs
-                  font-medium
-                  text-blue-700
-                  transition-all
-                  duration-200
-                  hover:-translate-y-0.5
-                  hover:bg-blue-100
-                "
-              >
-                View
-              </button>
-
-              <button
-                onClick={() =>
-                  navigate(`/purchases/edit/${p.id}`)
-                }
-                className="
-                  rounded-lg
-                  border
-                  border-green-200
-                  bg-green-50
-                  px-3
-                  py-1.5
-                  text-xs
-                  font-medium
-                  text-green-700
-                  transition-all
-                  duration-200
-                  hover:-translate-y-0.5
-                  hover:bg-green-100
-                "
-              >
-                Edit
-              </button>
-
-              <button
-                onClick={() =>
-                  setDeleteId(p.id)
-                }
-                className="
-                  rounded-lg
-                  border
-                  border-red-200
-                  bg-red-50
-                  px-3
-                  py-1.5
-                  text-xs
-                  font-medium
-                  text-red-700
-                  transition-all
-                  duration-200
-                  hover:-translate-y-0.5
-                  hover:bg-red-100
-                "
-              >
-                Delete
-              </button>
-
-            </div>
-
-          </td>
-
-        </tr>
-
-      ))}
-
-    </tbody>
-
-  </table>
-
-</div>
+          </table>
 
         )}
 
@@ -311,9 +275,11 @@ function PurchaseHistoryPage() {
         open={modalOpen}
         purchase={selectedPurchase}
         items={selectedPurchaseItems}
+        displayNumber={selectedPurchaseNumber}
         onClose={() => {
           setModalOpen(false);
           setSelectedPurchase(null);
+          setSelectedPurchaseNumber(undefined);
           setSelectedPurchaseItems([]);
         }}
       />

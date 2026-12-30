@@ -6,6 +6,8 @@ type Props = {
   loading: boolean;
   onSelect: (item: InventoryItem) => void;
   onAddNewItem?: (query: string) => void;
+  priceType?: "selling" | "purchase";
+  clearOnSelect?: boolean;
 };
 
 function InventorySelector({
@@ -13,6 +15,8 @@ function InventorySelector({
   loading,
   onSelect,
   onAddNewItem,
+  priceType = "selling",
+  clearOnSelect = false,
 }: Props) {
   const [query, setQuery] = useState("");
 
@@ -109,7 +113,12 @@ function InventorySelector({
             <button
               key={item.id}
               type="button"
-              onClick={() => onSelect(item)}
+              onClick={() => {
+                onSelect(item);
+                if (clearOnSelect) {
+                  setQuery("");
+                }
+              }}
               className="
                 w-full
 
@@ -148,7 +157,15 @@ function InventorySelector({
                 <div className="text-right shrink-0">
 
                   <div className="text-lg font-bold text-blue-700">
-                    ₹{item.selling_price}
+                    {priceType === "purchase" ? (
+                      <span className="text-xs font-medium text-gray-500 mr-1">
+                        Cost
+                      </span>
+                    ) : null}
+                    ₹
+                    {priceType === "purchase"
+                      ? item.purchase_price
+                      : item.selling_price}
                   </div>
 
                   <div

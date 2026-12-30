@@ -12,10 +12,14 @@ import type { Customer } from "../../../features/customers/types/customer";
 
 type Props = {
   onSelect: (customer: Customer | null) => void;
+  value?: Customer | null;
+  refreshKey?: number;
 };
 
 export default function CustomerSelector({
   onSelect,
+  value,
+  refreshKey = 0,
 }: Props) {
   const [customers, setCustomers] =
     useState<Customer[]>([]);
@@ -23,8 +27,15 @@ export default function CustomerSelector({
   const [search, setSearch] =
     useState("");
 
-  const [selectedCustomer, setSelectedCustomer] =
+  const [internalSelected, setInternalSelected] =
     useState<Customer | null>(null);
+
+  const selectedCustomer =
+    value !== undefined ? value : internalSelected;
+
+  const setSelectedCustomer = (customer: Customer | null) => {
+    setInternalSelected(customer);
+  };
 
   useEffect(() => {
     async function load() {
@@ -39,7 +50,7 @@ export default function CustomerSelector({
     }
 
     load();
-  }, []);
+  }, [refreshKey]);
 
   const filtered = useMemo(() => {
     return customers.filter((c) =>
