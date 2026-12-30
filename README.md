@@ -36,15 +36,34 @@ https://kapdaghar-backend.onrender.com
 ### 🛒 Sales
 - Fast POS interface
 - Walk-in & registered customers
-- Multiple payment methods
-- Sale history
-- Sale details
+- Multiple payment methods (`CASH`, `UPI`, and `Udhari / Pay Later` with partial payment for registered customers)
+- Sale history with instant search, gap-free sequential bill numbering, and detailed payment/bakaya view modal
 
 ### 🚚 Purchases
 - Purchase management
 - Supplier selection
 - Automatic stock increase
-- Purchase history
+- Purchase history with instant search, gap-free sequential numbering, and detailed view modal
+
+### 🔄 Returns
+- Customer Returns
+- Supplier Returns
+- Exchange workflow
+- Automatic inventory adjustment
+
+### 🏠 Self Consumption (Ghar ka Use)
+- Record shop stock taken for personal/family/shop use (not treated as a sale)
+- Revenue recorded as `₹0` with business cost tracked at purchase price
+- Automatic stock deduction and `SELF_CONSUMPTION` inventory movement entry
+- Quick-fill reason chips, recent entries preview, full history with search, and summary stats
+
+### 📒 Credit Accounts (Udhari / Bakaya Khata)
+- Track customer credit balances created automatically during `Udhari (Pay Later)` sales
+- Partial payment support at checkout (records only upfront received amount in Cash Book)
+- Walk-in customers blocked from credit sales (with quick inline customer creation)
+- Collect repayments (`CASH` / `UPI`) with automatic Cash Book `INCOME` entries
+- Add opening balances (*Purana Bakaya*) without affecting inventory or Cash Book
+- Full per-customer transaction ledger (*Khata*) with live balance tracking
 
 ### 👥 Customer Management
 - Customer records
@@ -55,14 +74,8 @@ https://kapdaghar-backend.onrender.com
 - Supplier records
 - Purchase history
 
-### 🔄 Returns
-- Customer Returns
-- Supplier Returns
-- Exchange workflow
-- Automatic inventory adjustment
-
 ### 💰 Cash Book
-- Income & Expense tracking
+- Income & Expense tracking (including sales, returns, purchases, and Udhari repayments)
 - Running cash balance
 - Financial summary
 
@@ -101,8 +114,21 @@ https://kapdaghar-backend.onrender.com
 
 ```
 apps/
- ├── desktop-ui/      # React Frontend
- └── server/          # Express Backend
+ ├── desktop-ui/      # React + TypeScript Frontend (Vite, Tailwind CSS)
+ │    └── src/
+ │         ├── components/   # Reusable layout, shared selectors, and UI components
+ │         ├── config/       # API client and navigation configuration
+ │         ├── features/     # Feature modules (sales, purchases, inventory,
+ │         │                 #   self-consumption, credit-accounts, returns, etc.)
+ │         └── router/       # Application routes
+ └── server/          # Express + SQLite Backend
+      └── src/
+           ├── controllers/  # HTTP request handlers
+           ├── db/           # SQLite connection, helpers, and schema init
+           ├── routes/       # Express route modules
+           └── services/     # Business logic and transactional DB operations
+database/             # Local SQLite database (development)
+docs/                 # Project documentation, schema reference, and changelog
 ```
 
 ---
