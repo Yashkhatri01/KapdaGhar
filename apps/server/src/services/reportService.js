@@ -422,19 +422,16 @@ async function getRevenueVsPurchase() {
 
     const m = String(i).padStart(2,"0");
 
+    const saleRow = sales.find((x) => x.month === m);
+    const purchaseRow = purchases.find((x) => x.month === m);
+
     result.push({
 
       label: monthNames[i-1],
 
-      revenue:
-        Number(
-          sales.find(x=>x.month===m)?.revenue
-        ) || 0,
+      revenue: Number(saleRow ? saleRow.revenue : 0) || 0,
 
-      purchase:
-        Number(
-          purchases.find(x=>x.month===m)?.purchase
-        ) || 0
+      purchase: Number(purchaseRow ? purchaseRow.purchase : 0) || 0
 
     });
 

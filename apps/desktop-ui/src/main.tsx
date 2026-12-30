@@ -9,14 +9,20 @@ import App from "./App";
 import { SidebarProvider } from "./contexts/SidebarContext";
 import { ToastProvider } from "./contexts/ToastContext";
 
+const isOffline = import.meta.env.VITE_OFFLINE === "true";
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ToastProvider>
-    <SidebarProvider>
-      <App />
-      <Analytics />
-      <SpeedInsights />
-    </SidebarProvider>
+      <SidebarProvider>
+        <App />
+        {!isOffline && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
+      </SidebarProvider>
     </ToastProvider>
   </StrictMode>
 );

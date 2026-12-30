@@ -475,7 +475,11 @@ function CreditAccountsPage() {
           setLedgerOpen(false);
           setLedgerDetails(null);
         }}
-        onReceivePayment={(acc) => openReceivePayment(acc)}
+        onReceivePayment={(acc) => {
+          setLedgerOpen(false);
+          setLedgerDetails(null);
+          openReceivePayment(acc);
+        }}
       />
     </div>
   );

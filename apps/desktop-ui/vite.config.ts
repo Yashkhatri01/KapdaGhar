@@ -7,4 +7,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  build: {
+    // Compatible with Chrome 109 (last official Chrome release for Windows 7)
+    target: "chrome109",
+  },
 });

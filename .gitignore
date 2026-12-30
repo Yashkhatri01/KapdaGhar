@@ -25,6 +25,16 @@ Thumbs.db
 # Coverage
 coverage/
 
-# SQLite WAL files
+# SQLite databases & backups
+*.db
 *.db-wal
 *.db-shm
+backups/
+
+# Windows artifacts
+*:Zone.Identifier
+*.msi
+*.exe
+
+# Generated offline bundle
+KapdaGhar-Win7-Bundle/

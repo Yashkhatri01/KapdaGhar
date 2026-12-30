@@ -46,11 +46,11 @@ async function getSummary() {
   );
 
   return {
-    total_outstanding: roundMoney(row?.total_outstanding || 0),
-    total_borrowed: roundMoney(row?.total_borrowed || 0),
-    total_paid: roundMoney(row?.total_paid || 0),
-    active_accounts: row?.active_accounts || 0,
-    total_accounts: row?.total_accounts || 0,
+    total_outstanding: roundMoney((row && row.total_outstanding) || 0),
+    total_borrowed: roundMoney((row && row.total_borrowed) || 0),
+    total_paid: roundMoney((row && row.total_paid) || 0),
+    active_accounts: (row && row.active_accounts) || 0,
+    total_accounts: (row && row.total_accounts) || 0,
   };
 }
 

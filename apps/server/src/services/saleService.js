@@ -22,7 +22,9 @@ function normalizeSalePayment(saleData) {
       );
     }
 
-    const paidAmount = roundMoney(saleData.paid_amount ?? 0);
+    const paidAmount = roundMoney(
+      saleData.paid_amount != null ? saleData.paid_amount : 0
+    );
 
     if (!Number.isFinite(paidAmount) || paidAmount < 0) {
       throw makeBadRequest("Paid amount 0 ya usse zyada hona chahiye.");
@@ -750,9 +752,18 @@ function commitUpdatedSale(
       sale_id: saleId,
       grand_total: grandTotal,
       payment_method: paymentMethod,
-      payment_status: effectiveInfo?.paymentStatus || "PAID",
-      paid_amount: effectiveInfo?.paidAmount ?? grandTotal,
-      due_amount: effectiveInfo?.dueAmount ?? 0,
+      payment_status:
+        effectiveInfo && effectiveInfo.paymentStatus
+          ? effectiveInfo.paymentStatus
+          : "PAID",
+      paid_amount:
+        effectiveInfo && effectiveInfo.paidAmount != null
+          ? effectiveInfo.paidAmount
+          : grandTotal,
+      due_amount:
+        effectiveInfo && effectiveInfo.dueAmount != null
+          ? effectiveInfo.dueAmount
+          : 0,
       total_items: totalItems,
       message: "Sale updated successfully.",
     });
